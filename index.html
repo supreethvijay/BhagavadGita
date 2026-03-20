@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Bhagavad Gita - Wisdom through Ages</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Noto+Serif+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Shlokas Data -->
+    <script src="shlokas_data.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <!-- Divine Flute Background Music -->
+    <audio id="divine-audio" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <source src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Splash Screen: Krishna Inviting -->
+    <div id="splash-screen" class="splash">
+        <div class="krishna-inviting-container">
+            <img src="krishna_inviting.png" alt="Lord Krishna Inviting" id="krishna-img">
+            <div class="welcome-text">
+                <h1>Welcome, O Seeker of Truth</h1>
+                <p>Allow My wisdom to guide your journey through life.</p>
+                <button id="enter-btn">Step into the Divine Wisdom</button>
+                <div class="audio-hint">Click anywhere for Divine Music</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="hidden">
+        <header>
+            <div class="logo">Bhagavad Gita</div>
+            <div class="controls">
+                <button id="music-toggle" title="Toggle Music" class="header-btn">
+                    <svg viewBox="0 0 24 24" class="on-icon">
+                        <path
+                            d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16.02C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" class="off-icon hidden">
+                        <path
+                            d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.46 14,18.7V20.77C15.38,20.45 16.63,19.82 17.68,18.96L19.73,21L21,19.73L12,10.73M19,12C19,12.94 18.8,13.82 18.46,14.64L19.97,16.15C20.62,14.91 21,13.5 21,12C21,7.72 18.01,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.48,12.43 16.5,12.22 16.5,12Z" />
+                    </svg>
+                </button>
+                <div class="language-selector">
+                    <select id="lang-select">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    </select>
+                </div>
+                <div class="level-switch">
+                    <div class="switch-container">
+                        <button class="level-btn active" data-level="young">Young</button>
+                        <button class="level-btn" data-level="adult">Adult</button>
+                        <button class="level-btn" data-level="elder">Elder</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="shloka-container">
+                <div class="nav-btn prev" id="prev-btn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z" />
+                    </svg>
+                </div>
+
+                <div class="shloka-card" id="shloka-card">
+                    <div class="shloka-header">
+                        <span id="verse-info">Chapter 1, Verse 1.1</span>
+                        <h2 id="shloka-title">Divine Wisdom</h2>
+                        <button id="speak-btn" title="Listen to Shloka">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16.02C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="sanskrit-script" id="sanskrit-text">
+                        ... आध्यात्मिक शक्ति ...
+                    </div>
+
+                    <div class="divider">
+                        <span class="ornament">ॐ</span>
+                    </div>
+
+                    <div class="explanation-section">
+                        <h3 id="explanation-title">English Translation</h3>
+                        <p id="explanation-text" class="fade-in">
+                            The wisdom is loading from the heavens.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="nav-btn next" id="next-btn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
+                    </svg>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="shloka-counter"><span id="current-idx">1</span> / <span id="total-count">700</span></div>
+            <div class="instruction">Navigate with arrows or click on icons for wisdom</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

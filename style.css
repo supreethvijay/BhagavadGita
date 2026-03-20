@@ -1,0 +1,553 @@
+:root {
+    --primary-color: #f7a01d;
+    /* Golden Orange */
+    --secondary-color: #6a2a00;
+    /* Deep Saffron/Burnt Orange */
+    --accent-color: #ffd700;
+    /* Bright Gold */
+    --bg-color: #0d0a0b;
+    /* Dark backdrop */
+    --text-color: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --card-border: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-devanagari: 'Noto Serif Devanagari', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Image Overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('divine_background.png') center center no-repeat;
+    background-size: cover;
+    z-index: -1;
+    opacity: 0.8;
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow);
+}
+
+/* Splash Screen */
+.splash {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(20, 20, 20, 1) 0%, rgba(0, 0, 0, 1) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: transform 1s ease-in-out, opacity 0.8s ease-in-out;
+}
+
+.splash.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.1);
+}
+
+.krishna-inviting-container {
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+    animation: fadeIn 2s ease-out;
+}
+
+#krishna-img {
+    width: 80%;
+    max-width: 400px;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(247, 160, 29, 0.5);
+    margin-bottom: 30px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.welcome-text h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, var(--accent-color), #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.welcome-text p {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    margin-bottom: 2rem;
+    color: #ffd700;
+    font-style: italic;
+    padding: 0 10px;
+}
+
+#enter-btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    border: none;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(247, 160, 29, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.audio-hint {
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    opacity: 0.6;
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+#enter-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(247, 160, 29, 0.6);
+}
+
+/* Main Content Wrapper */
+#main-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+#main-content.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* Header */
+header {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border-bottom: none;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.header-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--card-border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.header-btn:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.header-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.language-selector select {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid var(--card-border);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+}
+
+.level-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.switch-container {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 3px;
+    border: 1px solid var(--card-border);
+}
+
+.level-btn {
+    padding: 5px 15px;
+    border: none;
+    background: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 17px;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+
+.active {
+    background: var(--primary-color);
+}
+
+/* Main Body */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.shloka-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.shloka-card {
+    flex: 1;
+    padding: 40px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.shloka-card::before {
+    content: '"';
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    font-size: 8rem;
+    font-family: var(--font-heading);
+    color: rgba(255, 255, 255, 0.05);
+    line-height: 1;
+}
+
+.shloka-header {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#verse-info {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#shloka-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--accent-color);
+}
+
+#speak-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    padding: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+#speak-btn:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+#speak-btn svg {
+    fill: currentColor;
+}
+
+.sanskrit-script {
+    font-family: var(--font-devanagari);
+    font-size: 2rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    padding: 0 20px;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.divider {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+}
+
+.ornament {
+    padding: 0 20px;
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.explanation-section {
+    min-height: 150px;
+}
+
+.explanation-section h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #aaa;
+    text-transform: uppercase;
+}
+
+#explanation-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #eee;
+    font-style: italic;
+    font-weight: 300;
+}
+
+/* Nav Buttons */
+.nav-btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid var(--card-border);
+}
+
+.nav-btn:hover {
+    background: var(--primary-color);
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(247, 160, 29, 0.5);
+}
+
+.nav-btn svg {
+    width: 30px;
+    height: 30px;
+    fill: #fff;
+}
+
+/* Footer */
+footer {
+    padding: 20px;
+    text-align: center;
+    background: transparent;
+    border-top: none;
+}
+
+.shloka-counter {
+    font-size: 1rem;
+    color: var(--accent-color);
+    margin-bottom: 5px;
+}
+
+.instruction {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.mobile-only {
+    display: none;
+}
+
+.desktop-only {
+    display: flex;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .shloka-container {
+        gap: 15px;
+    }
+
+    .nav-btn {
+        width: 45px;
+        height: 45px;
+    }
+
+    .shloka-card {
+        padding: 25px;
+        min-height: 450px;
+    }
+
+    .sanskrit-script {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    .controls {
+        gap: 15px;
+    }
+
+    .shloka-container {
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .shloka-card {
+        padding: 20px;
+        min-height: 400px;
+    }
+
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .sanskrit-script {
+        font-size: 1.4rem;
+    }
+
+    #shloka-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-btn {
+        position: fixed;
+        bottom: 80px;
+        z-index: 100;
+        background: rgba(247, 160, 29, 0.8);
+    }
+
+    .nav-btn.prev {
+        left: 20px;
+    }
+
+    .nav-btn.next {
+        right: 20px;
+    }
+
+    .shloka-container {
+        padding: 0;
+    }
+}
